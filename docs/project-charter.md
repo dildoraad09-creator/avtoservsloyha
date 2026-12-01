@@ -1,11 +1,12 @@
 # Loyiha Xartiyasi (Project Charter)
 
 **Loyiha nomi:** Avtoservis boshqaruv tizimi (Auto Service Management System – ASMS)  
-**Loyiha turi:** Web-platforma  
+**Loyiha turi:** Web-platforma (GitHub Pages’da ishlaydigan MVP)  
 **Mas'ul / Muallif:** Ergashova Dildora  
 **Sana:** 01.12.2026  
 **Repozitoriy:** https://github.com/dildoraad09-creator/avtoservsloyha  
-**Asosiy texnik hujjat:** `avtoservsloyha.docx` (Versiya 1.0, 26.11.2026)
+**Jonli veb-sahifa:** https://dildoraad09-creator.github.io/avtoservsloyha/  
+**Texnik topshiriq:** [`avtoservsloyha.docx`](../avtoservsloyha.docx)
 
 ---
 
@@ -19,28 +20,28 @@ Avtoservisda mijozlar va avtomobillar tarixi, ta'mirlash buyurtmalari holati, us
 
 | Band | Mazmuni |
 | :--- | :--- |
-| **Maqsad** | Avtoservis faoliyatini avtomatlashtirish: mijozlar, avtomobillar, buyurtmalar, ehtiyot qismlar ombori, moliya va xodimlar nazoratini yagona veb-platformada birlashtirish |
-| **Natija** | Ishlaydigan MVP veb-platforma: Dashboard, Mijozlar (CRM), Avtomobillar, Buyurtmalar (Service Orders), Xizmatlar, Ombor, Xodimlar, Moliya/Kassa va Hisobotlar modullari |
+| **Maqsad** | Avtoservis faoliyatini avtomatlashtirish: mijozlar, avtomobillar, buyurtmalar, ehtiyot qismlar ombori, moliya va xodimlar nazoratini yagona veb-ilovada birlashtirish |
+| **Natija** | GitHub Pages’da ishlaydigan MVP veb-ilova (`index.html`, `style.css`, `script.js`, `localStorage`): Login (8 ta rol), Dashboard, Buyurtmalar, Mijozlar, Avtomobillar, Xizmatlar, Ombor, Xodimlar, Moliya, Hisobotlar |
 | **Foydalanuvchilar** | Super Admin, Direktor, Administrator, Menejer, Usta, Omborchi, Kassir, Buxgalter (8 ta rol) |
 | **Muddat** | 4 hafta |
-| **Resurslar** | 1 nafar talaba (dasturchi), React.js/Next.js, Tailwind CSS, Node.js/NestJS, PostgreSQL, Prisma ORM, JWT, Docker, GitHub |
+| **Resurslar** | 1 nafar talaba (Ergashova Dildora), HTML5, CSS3, JavaScript, localStorage, Git, GitHub, GitHub Pages |
 | **Mas'ul** | Ergashova Dildora |
-| **KPI (Muvaffaqiyat mezonlari)** | 8 ta foydalanuvchi roli xatosiz ishlaydi; buyurtmada ishlatilgan ehtiyot qismlar 100% ombordan avtomatik ayriladi; yangi buyurtma ochish 2 daqiqadan oshmaydi; PDF/Excel hisobotlar shakllanadi |
-| **Xatarlar** | Talablarning kengayib ketishi (scope creep); ombor qoldig‘i va to‘lov hisob-kitoblarida sinxronizatsiya xatolari; muddat cheklovi |
-| **Cheklovlar** | Birinchi bosqich (MVP) 4 haftada 1 ta avtoservis filiali uchun ishlab chiqiladi; dasturiy stek texnik topshiriqqa muvofiq veb-platforma ko‘rinishida bo‘ladi |
+| **KPI (Muvaffaqiyat mezonlari)** | 8 ta demo rol tizimga xatosiz kiradi; buyurtmaga ehtiyot qism qo‘shilganda ombor qoldig‘i 100% avtomatik ayriladi; yangi buyurtma ochish 2 daqiqadan oshmaydi; CSV/PDF hisobotlar yuklanadi |
+| **Xatarlar** | Talablarning kengayib ketishi (scope creep); brauzer `localStorage` xotirasi tozalanib ketishi (JSON backup bilan yumshatiladi) |
+| **Cheklovlar** | MVP bosqichi GitHub Pages’da statik xosting sifatida ishlaydi va ma’lumotlarni brauzer `localStorage` xotirasida saqlaydi; keyingi bosqichda PostgreSQL/NestJS backend’ga ulanadi |
 
 ---
 
 ## 3. Qamrov (Scope)
 
-| Qamrovga kiradi (In-Scope) | Qamrovga kirmaydi (Out-of-Scope / Keyingi bosqichlar) |
+| Qamrovga kiradi (In-Scope — MVP) | Qamrovga kirmaydi (Out-of-Scope / Keyingi bosqich) |
 | :--- | :--- |
-| JWT autentifikatsiya va 8 ta rol bo‘yicha ruxsatlar | Alohida mobil ilova (Android / iOS) |
-| Dashboard (kunlik/haftalik/oylik statistika va grafiklar) | Mijozlar uchun alohida shaxsiy kabinet |
-| Mijozlar (CRM) va Avtomobillar xizmat tarixi | Ko‘p filialli (multi-branch) murakkab boshqaruv |
-| Buyurtmalar (8 ta holat: Yangi → Mijozga topshirildi) | Telegram bot va SMS shlyuz integratsiyasi |
-| Xizmatlar katalogi va Ombor (avtomatik kirim-chiqim) | QR-kod va shtrix-kod apparat skaneri integratsiyasi |
-| Moliya/kassa (naqd, karta, o‘tkazma, qarzdorlik) va PDF/Excel hisobotlar | Tashqi buxgalteriya tizimlari (1C va b.) bilan integratsiya |
+| 8 ta demo rol login va ruxsatlar | Real vaqtdagi PostgreSQL / NestJS server backend (keyingi bosqich) |
+| Dashboard statistikasi va kam qoldiq ogohlantirishlari | Alohida mobil ilova (Android / iOS) |
+| Mijozlar (CRM) va Avtomobillar xizmat tarixi | Mijozlar uchun alohida shaxsiy kabinet |
+| Buyurtmalar (8 ta holat) va kvitansiya chop etish | Telegram bot va SMS shlyuz integratsiyasi |
+| Ombor (avtomatik ayrilish va bekor qilinganda qaytarish) | Onlayn bank to‘lov tizimlari (Click, Payme) va shtrix-kod skaneri |
+| Moliya/kassa, CSV/PDF eksport, JSON zaxira nusxa, Audit jurnali | Ko‘p filialli (multi-branch) markazlashgan server |
 
 ---
 
@@ -55,7 +56,7 @@ Avtoservisda mijozlar va avtomobillar tarixi, ta'mirlash buyurtmalari holati, us
 | **Omborchi** | Ehtiyot qismlar kirim-chiqimi va minimal qoldiq ogohlantirishlarini nazorat qilish |
 | **Kassir / Buxgalter** | Naqd, karta va o‘tkazma to‘lovlarini, qarzdorlik va moliyaviy hisobotlarni xatosiz yuritish |
 | **Mijoz (Avtomobil egasi)** | Tez xizmat ko‘rsatilishi, shaffof narxlar va ta'mirlash tarixining saqlanishi |
-| **O‘qituvchi** | Loyiha hujjatlari va amaliy natijalarning uslubiy talablarga mosligini baholash |
+| **O‘qituvchi** | Loyiha hujjatlari va GitHub Pages’dagi ishlaydigan MVP natijasini baholash |
 
 ---
 
@@ -63,10 +64,10 @@ Avtoservisda mijozlar va avtomobillar tarixi, ta'mirlash buyurtmalari holati, us
 
 | Hafta | Bosqich | Bajariladigan ishlar | Nazorat nuqtasi (Milestone) |
 | :--- | :--- | :--- | :--- |
-| **1-hafta** | Tahlil va loyihalash | Talablarni aniqlashtirish, 20 jadvalli PostgreSQL/Prisma DB sxemasini tuzish | Xartiya va arxitektura tasdiqlanadi |
-| **2-hafta** | UI/UX va asosiy modullar | JWT login (8 rol), Dashboard, Mijozlar, Avtomobillar va Xizmatlar modullari | Asosiy ma'lumotnomalar va interfeys tayyor |
-| **3-hafta** | Asosiy biznes mantiq | Buyurtmalar (8 holat), Ombor avtomatik chiqimi, Moliya/kassa, PDF/Excel hisobotlar | Barcha biznes jarayonlar integratsiyasi tayyor |
-| **4-hafta** | Test va namoyish | Funksional/xavfsizlik testlari, audit log tekshiruvi, Docker/VPS deploy | Loyiha himoyaga va ishga tushirishga tayyor |
+| **1-hafta** | Tahlil va loyihalash | Texnik topshiriq, loyiha xartiyasi va GitHub repozitoriyasi | Xartiya va repozitoriy tasdiqlanadi |
+| **2-hafta** | Interfeys (HTML/CSS) | Login (8 rol), sidebar menyu va barcha modullar sahifalari | Interfeys va navigatsiya tayyor |
+| **3-hafta** | Dastur mantiqi (JS) | Buyurtmalar (8 holat), ombor avtomatik chiqimi, kassa, `localStorage` | Barcha biznes mantiq ishlaydi |
+| **4-hafta** | Test va GitHub Pages | CSV/PDF eksport, audit jurnali, GitHub Pages’ga joylash | Loyiha jonli havolada himoyaga tayyor |
 
 ---
 
@@ -74,8 +75,8 @@ Avtoservisda mijozlar va avtomobillar tarixi, ta'mirlash buyurtmalari holati, us
 
 Loyiha vazifalarini kuzatish uchun GitHub Issues bo‘limida quyidagi vazifalar rejalashtirilgan (`mvp` va `documentation` labellari bilan):
 
-1. `Issue #1` — JWT autentifikatsiya va 8 ta foydalanuvchi roli ruxsatlarini sozlash (`mvp`) — https://github.com/dildoraad09-creator/avtoservsloyha/issues/1
-2. `Issue #2` — Mijozlar (CRM) va Avtomobillar ma'lumotlar bazasi hamda CRUD moduli (`mvp`) — https://github.com/dildoraad09-creator/avtoservsloyha/issues/2
-3. `Issue #3` — Ta'mirlash buyurtmalari (8 bosqichli holat) va usta biriktirish (`mvp`) — https://github.com/dildoraad09-creator/avtoservsloyha/issues/3
+1. `Issue #1` — Login sahifasi va 8 ta demo rol ruxsatlarini sozlash (`mvp`) — https://github.com/dildoraad09-creator/avtoservsloyha/issues/1
+2. `Issue #2` — Mijozlar (CRM) va Avtomobillar boshqaruvi moduli (`mvp`) — https://github.com/dildoraad09-creator/avtoservsloyha/issues/2
+3. `Issue #3` — Ta'mirlash buyurtmalari (8 bosqichli holat) va kvitansiya (`mvp`) — https://github.com/dildoraad09-creator/avtoservsloyha/issues/3
 4. `Issue #4` — Ehtiyot qismlar ombori va buyurtmada avtomatik kirim-chiqim (`mvp`) — https://github.com/dildoraad09-creator/avtoservsloyha/issues/4
-5. `Issue #5` — Moliya/kassa moduli va PDF/Excel hisobotlar eksporti (`mvp`, `documentation`) — https://github.com/dildoraad09-creator/avtoservsloyha/issues/5
+5. `Issue #5` — Moliya/kassa, CSV/PDF hisobotlar va GitHub Pages hujjatlari (`mvp`, `documentation`) — https://github.com/dildoraad09-creator/avtoservsloyha/issues/5

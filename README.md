@@ -1,32 +1,32 @@
 # Avtoservis boshqaruv tizimi (ASMS)
 
-**Auto Service Management System (ASMS)** — avtoservis faoliyatini avtomatlashtirish, mijozlar va avtomobillar hisobini yuritish, ta'mirlash buyurtmalarini boshqarish, ehtiyot qismlar omborini nazorat qilish hamda moliyaviy operatsiyalar va xodimlar faoliyatini monitoring qilishga mo‘ljallangan veb-platforma loyihasi.
+**Auto Service Management System (ASMS)** — avtoservis faoliyatini avtomatlashtirish, mijozlar va avtomobillar hisobini yuritish, ta'mirlash buyurtmalarini boshqarish, ehtiyot qismlar omborini nazorat qilish hamda moliyaviy operatsiyalar va xodimlar faoliyatini monitoring qilishga mo‘ljallangan veb-platforma.
+
+🌐 **GitHub Pages (jonli demo):** https://dildoraad09-creator.github.io/avtoservsloyha/  
+📄 **Texnik topshiriq:** [`avtoservsloyha.docx`](./avtoservsloyha.docx)  
+📋 **Loyiha xartiyasi:** [`docs/project-charter.md`](./docs/project-charter.md)
 
 ---
 
 ## 1. Maqsad
 
-Avtoservisda mijozlar bazasi, avtomobillarning ta'mirlash tarixi, buyurtmalar jarayoni, ehtiyot qismlar ombori va kassa-moliya operatsiyalarini yagona tizimga birlashtirish, qo‘lda yuritiladigan hisob-kitoblardagi xatolarni bartaraf etish hamda rahbariyat uchun real vaqt rejimida tahliliy hisobotlar taqdim etish.
+Avtoservisda mijozlar bazasi, avtomobillarning ta'mirlash tarixi, buyurtmalar jarayoni, ehtiyot qismlar ombori va kassa-moliya operatsiyalarini yagona veb-tizimga birlashtirish, daftarda yuritiladigan hisob-kitoblardagi xatolarni bartaraf etish hamda rahbariyat uchun tahliliy hisobotlar taqdim etish.
 
-### Asosiy modullar
-- **Dashboard** — bugungi buyurtmalar, tushum, xarajatlar, sof foyda, ombor qoldig‘i va ustalar samaradorligi.
-- **Mijozlarni boshqarish (CRM)** — mijozlar bazasi, telefon orqali qidirish, qarzdorlik va xizmat tarixi.
-- **Avtomobillar boshqaruvi** — davlat raqami, VIN, yurgan masofa va texnik xizmat tarixi.
-- **Buyurtmalar (Service Orders)** — 8 bosqichli holat nazorati (`Yangi buyurtma` → `Diagnostika` → ... → `Mijozga topshirildi`), usta biriktirish va kalkulyatsiya.
-- **Xizmatlar katalogi** — dvigatel, moy almashtirish, diagnostika, xodovoy, tormoz, elektr va boshqa xizmatlar.
-- **Ombor (Warehouse)** — kirim/chiqim, SKU, minimal qoldiq ogohlantirishi, buyurtma asosida avtomatik hisobdan chiqarish.
-- **Xodimlar va ustalar** — lavozimlar, bajarilgan ishlar va ish haqi hisobi.
-- **Moliya va kassa** — naqd, karta va bank o‘tkazmalari, qisman to‘lov, qarzdorlik, foyda va zarar hisoboti.
-- **Hisobotlar va bildirishnomalar** — PDF/Excel eksport, Telegram bot/SMS integratsiya imkoniyati.
-
-### Foydalanuvchi rollari
-`Super Admin`, `Direktor`, `Administrator`, `Menejer`, `Usta`, `Omborchi`, `Kassir`, `Buxgalter`.
+### Asosiy modullar (MVP — GitHub Pages’da ishlaydi)
+- **Dashboard** — buyurtmalar soni, tushum, xarajatlar, sof foyda, kam qoldiq ogohlantirishlari.
+- **Buyurtmalar (Service Orders)** — 8 bosqichli holat nazorati (`Yangi buyurtma` → `Diagnostika` → `Mijoz tasdig‘ini kutmoqda` → `Ta'mirlash jarayonida` → `Sifat nazorati` → `Tayyor` → `Mijozga topshirildi` / `Bekor qilindi`), kvitansiya chop etish.
+- **Mijozlar (CRM) va Avtomobillar** — telefon orqali qidirish, qarzdorlik, davlat raqami, VIN va yurgan masofa.
+- **Xizmatlar katalogi** — standart narxlar va taxminiy bajarilish vaqtlari.
+- **Ombor (Warehouse)** — SKU, minimal qoldiq ogohlantirishi; buyurtmaga qo‘shilganda avtomatik ayriladi, bekor qilinganda omborga qaytariladi.
+- **Xodimlar va ustalar** — bajarilgan buyurtmalar va foizli ish haqi hisobi.
+- **Moliya va kassa** — naqd, karta, bank o‘tkazmasi, qisman to‘lov, qarzdorlik va xarajatlar.
+- **Hisobotlar va Audit** — CSV (Excel) eksport, PDF/chop etish, JSON zaxira nusxa va amallar tarixi.
 
 ---
 
 ## 2. O‘rnatish (Installation)
 
-Tavsiya etilgan texnologiyalar: **React.js / Next.js**, **Tailwind CSS**, **Node.js / NestJS**, **PostgreSQL**, **Prisma ORM**, **Docker**.
+Loyiha **HTML5, CSS3, JavaScript (`localStorage`)** asosida qurilgan bo‘lib, hech qanday server o‘rnatmasdan **GitHub Pages**’da va lokal brauzerda to‘g‘ridan-to‘g‘ri ishlaydi.
 
 ```bash
 # 1. Repozitoriyni klonlash
@@ -35,24 +35,26 @@ git clone https://github.com/dildoraad09-creator/avtoservsloyha.git
 # 2. Loyiha papkasiga kirish
 cd avtoservsloyha
 
-# 3. Muhit o'zgaruvchilarini sozlash (loyiha kodlari qo'shilgach)
-cp .env.example .env
-
-# 4. Bog'liqliklarni o'rnatish va ishga tushirish
-npm install
-npx prisma migrate dev
-npm run dev
+# 3. Ishga tushirish
+# index.html faylini brauzerda oching yoki GitHub Pages orqali foydalaning
 ```
 
 ---
 
 ## 3. Foydalanish (Usage)
 
-1. Tizimga tegishli rol (`Super Admin`, `Administrator`, `Menejer`, `Usta`, `Omborchi`, `Kassir`, `Buxgalter`, `Direktor`) login-paroli orqali kiriladi (JWT autentifikatsiya).
-2. **Mijoz va avtomobil ro‘yxatga olinadi:** mijoz F.I.Sh., telefon raqami va avtomobilning davlat raqami, markasi, modeli, VIN va yurgan masofasi kiritiladi.
-3. **Yangi buyurtma ochiladi:** murojaat sababi, aniqlangan nosozliklar, kerakli xizmatlar, ehtiyot qismlar va mas'ul usta biriktiriladi.
-4. **Ta'mirlash va ombor:** sarflangan ehtiyot qismlar ombordan avtomatik ayriladi, buyurtma holati sifat nazorati va tayyor bosqichiga o‘tkaziladi.
-5. **To‘lov va hisobot:** kassir to‘lovni qabul qiladi, avtomobil mijozga topshiriladi va barcha operatsiyalar bo‘yicha PDF/Excel hisobot shakllantiriladi.
+1. Kirish sahifasida 8 ta demo roldan birini tanlang (barcha demo akkauntlar uchun parol: `123456`):
+   - `admin@asms.uz` — Super Admin
+   - `direktor@asms.uz` — Direktor
+   - `manager@asms.uz` — Menejer
+   - `usta@asms.uz` — Usta
+   - `ombor@asms.uz` — Omborchi
+   - `kassir@asms.uz` — Kassir
+   - `buxgalter@asms.uz` — Buxgalter
+   - `admin2@asms.uz` — Administrator
+2. **Yangi buyurtma** tugmasi orqali mijoz, avtomobil, usta, xizmatlar va ehtiyot qismlarni tanlab buyurtma yarating (ombor qoldig‘i avtomatik yangilanadi).
+3. **Buyurtmalar** bo‘limidan holatni o‘zgartiring, kvitansiyani ko‘ring va **To‘lov** tugmasi orqali kassa kirimini rasmiylashtiring.
+4. **Hisobotlar** bo‘limidan jadvallarni CSV (Excel), PDF yoki JSON formatida yuklab oling.
 
 ---
 
@@ -60,10 +62,4 @@ npm run dev
 
 | F.I.Sh. | Rol | Mas'uliyat |
 | :--- | :--- | :--- |
-| **Ergashova Dildora** | Loyiha muallifi / Dasturchi | Texnik topshiriq, loyiha xartiyasi, arxitektura, frontend/backend va hujjatlashtirish |
-
----
-
-## Hujjatlar
-- [Texnik topshiriq (`avtoservsloyha.docx`)](./avtoservsloyha.docx)
-- [Loyiha xartiyasi (`docs/project-charter.md`)](./docs/project-charter.md)
+| **Ergashova Dildora** | Loyiha muallifi / Dasturchi | Texnik topshiriq, loyiha xartiyasi, HTML/CSS/JS veb-ilova va hujjatlashtirish |
