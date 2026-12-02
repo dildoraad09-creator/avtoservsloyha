@@ -260,8 +260,30 @@ function initLogin() {
   });
 }
 
+function validateLoginInput(email, pass) {
+  if (!email) {
+    return "Email manzilini kiriting!";
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return "Email formati noto‘g‘ri (masalan: admin@asms.uz)!";
+  }
+  if (!pass) {
+    return "Parolni kiriting!";
+  }
+  if (pass.length < 6) {
+    return "Parol kamida 6 ta belgidan iborat bo‘lishi kerak!";
+  }
+  return "";
+}
+
 function doLogin(email, pass) {
   const err = document.getElementById("login-error");
+  const validationError = validateLoginInput(email, pass);
+  if (validationError) {
+    err.textContent = validationError;
+    err.classList.remove("hidden");
+    return;
+  }
   const user = DEMO_USERS.find(u => u.email.toLowerCase() === email.toLowerCase() && u.password === pass);
   if (!user) {
     err.textContent = "Login yoki parol noto‘g‘ri!";
