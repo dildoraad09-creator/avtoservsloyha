@@ -16,17 +16,19 @@ ORDER_STATUSES = (
 PLATE_PATTERN = re.compile(r"^\d{2}\s+[A-Z]\s+\d{3}\s+[A-Z]{2}$")
 
 
-def valid_grade(x):
+def valid_grade(grade):
     """Usta yoki xizmat sifat bahosini (0..100 butun son) tekshiradi."""
-    # Ataylab qoldirilgan xato (Lab 5): Python'da bool int'ning vorisi bo'lgani uchun
-    # not isinstance(x, bool) tekshiruvi qo'shilmagan — True qiymati 1 sifatida o'tib ketadi.
-    return isinstance(x, int) and 0 <= x <= 100
+    return isinstance(grade, int) and not isinstance(grade, bool) and 0 <= grade <= 100
 
 
 def calc_order_total(service_prices, parts, discount=0, paid=0):
     """ASMS buyurtmasi bo'yicha xizmatlar, ehtiyot qismlar, yakuniy summa va qarzdorlikni hisoblaydi."""
     if discount < 0 or paid < 0:
         raise ValueError("Chegirma va to'lov manfiy bo'lishi mumkin emas")
+    if any(price < 0 for price in service_prices):
+        raise ValueError("Xizmat narxi manfiy bo'lishi mumkin emas")
+    if any(part["price"] < 0 or part["qty"] < 0 for part in parts):
+        raise ValueError("Ehtiyot qism narxi va miqdori manfiy bo'lishi mumkin emas")
 
     services_sum = sum(service_prices)
     parts_sum = sum(part["price"] * part["qty"] for part in parts)

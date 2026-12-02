@@ -26,6 +26,7 @@ def test_valid_grade_rejects_bool_and_string():
     assert valid_grade(True) is False
     assert valid_grade(False) is False
     assert valid_grade("90") is False
+    assert valid_grade(85.5) is False
     assert valid_grade(None) is False
 
 
@@ -47,6 +48,18 @@ def test_calc_order_total_with_discount_and_partial_payment():
 def test_calc_order_total_negative_values_raise():
     with pytest.raises(ValueError):
         calc_order_total([100000], [], discount=-5000)
+    with pytest.raises(ValueError):
+        calc_order_total([100000], [{"price": 50000, "qty": -1}])
+
+
+def test_calc_order_total_over_discount_and_overpayment():
+    over_discount = calc_order_total([100000], [], discount=150000, paid=0)
+    assert over_discount["total"] == 0
+    assert over_discount["debt"] == 0
+
+    over_paid = calc_order_total([100000], [], discount=0, paid=150000)
+    assert over_paid["total"] == 100000
+    assert over_paid["debt"] == 0
 
 
 def test_is_low_stock():
