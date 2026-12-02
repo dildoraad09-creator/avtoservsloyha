@@ -252,6 +252,17 @@ function initLogin() {
     });
   });
 
+  const togglePassBtn = document.getElementById("toggle-password-btn");
+  const passInput = document.getElementById("login-password");
+  if (togglePassBtn && passInput) {
+    togglePassBtn.addEventListener("click", () => {
+      const isHidden = passInput.type === "password";
+      passInput.type = isHidden ? "text" : "password";
+      togglePassBtn.textContent = isHidden ? "Yashirish" : "Ko‘rsatish";
+      togglePassBtn.setAttribute("aria-label", isHidden ? "Parolni yashirish" : "Parolni ko‘rsatish");
+    });
+  }
+
   document.getElementById("login-form").addEventListener("submit", e => {
     e.preventDefault();
     const email = document.getElementById("login-email").value.trim();
