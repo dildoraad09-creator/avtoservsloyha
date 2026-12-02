@@ -16,6 +16,8 @@ Thumbs.db
 *.temp
 *.bak
 ~$*.docx
+3-.LABORATORIYA  ISHI.docx
+3-LABORATORIYA ISHI HISOBOT.docx
 
 # Environment & secrets
 .env
