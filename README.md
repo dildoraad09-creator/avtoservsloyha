@@ -4,7 +4,8 @@
 
 🌐 **GitHub Pages (jonli demo):** https://dildoraad09-creator.github.io/avtoservsloyha/  
 📄 **Texnik topshiriq:** [`avtoservsloyha.docx`](./avtoservsloyha.docx)  
-📋 **Loyiha xartiyasi:** [`docs/project-charter.md`](./docs/project-charter.md)
+📋 **Loyiha xartiyasi:** [`docs/project-charter.md`](./docs/project-charter.md)  
+📊 **Gantt diagrammasi va Risk registri (4-laboratoriya):** [`docs/gantt-and-risk-register.md`](./docs/gantt-and-risk-register.md) | [`ASMS_Gantt_va_Risk_Registri.xlsx`](./docs/ASMS_Gantt_va_Risk_Registri.xlsx)
 
 ---
 
