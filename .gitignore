@@ -20,6 +20,13 @@ Thumbs.db
 3-LABORATORIYA ISHI HISOBOT.docx
 4-.LABORATORIYA  ISHI.docx
 4-LABORATORIYA ISHI HISOBOT.docx
+5-LABORATORIYA  ISHI.docx
+5-LABORATORIYA ISHI HISOBOT.docx
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
 
 # Environment & secrets
 .env
